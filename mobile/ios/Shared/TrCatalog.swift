@@ -7065,6 +7065,26 @@ settings.row.local.handler	A local handler needs the same path on this computer.
 settings.row.managed.app	Managed in the desktop or phone app.	デスクトップまたはスマートフォンのアプリで管理します。	Se gestiona en la app de escritorio o del teléfono.
 settings.row.fleet.scope	Backplane and agent CLIs, on this computer and paired machines.	このコンピューターとペアリング済みマシンのBackplaneとエージェントCLI。	Backplane y las CLI de agentes, en este equipo y en los emparejados.
 web.media.copy.unsupported	This browser cannot copy this file type.	このブラウザではこの種類のファイルをコピーできません。	Este navegador no puede copiar este tipo de archivo.
+settings.lang.zh	简体中文	简体中文	简体中文
+gpui.onboard.project.folder	Project folder	プロジェクトフォルダー	Carpeta del proyecto
+gpui.onboard.task.first	First task	最初のタスク	Primera tarea
+gpui.onboard.project.pick	Pick an existing folder or create a new one.	既存のフォルダーを選ぶか、新しく作成します。	Elige una carpeta existente o crea una nueva.
+gpui.onboard.task.first.note	Optional. Start a thread right away or leave empty to write later.	任意です。今すぐスレッドを始めるか、空欄のままにして後で入力できます。	Opcional. Inicia un hilo ahora o deja el campo vacío para escribir más tarde.
+gpui.onboard.task.first.hint	Describe a board, schematic, or part to build	作りたい基板、回路図、部品を説明してください	Describe una placa, un esquema o una pieza que quieras crear
+gpui.onboard.task.need.agent	Connect a coding agent in Agents and tools to run your first turn.	「エージェントとツール」でコーディングエージェントを接続すると、最初のターンを開始できます。	Conecta un agente de programación en Agentes y herramientas para iniciar el primer turno.
+gpui.onboard.task.connect	Connect agent	エージェントを接続	Conectar agente
+gpui.onboard.usage.summary	Anonymous usage counts only. Never conversations, code, or keys. Change in Settings → Privacy.	匿名の利用回数のみです。会話、コード、キーは送信されません。「設定 → プライバシー」で変更できます。	Solo estadísticas de uso anónimas. Nunca se envían conversaciones, código ni claves. Puedes cambiarlo en Ajustes → Privacidad.
+gpui.onboard.start.body	Open a project folder and launch your workspace.	プロジェクトフォルダーを開いてワークスペースを起動します。	Abre la carpeta de un proyecto e inicia tu espacio de trabajo.
+gpui.onboard.setup.ready	Your coding agent and design tools are ready.	コーディングエージェントと設計ツールの準備ができました。	Tu agente de programación y tus herramientas de diseño están listos.
+gpui.onboard.setup.connect	Connect one coding agent and check your CAD tools.	コーディングエージェントを接続し、CAD ツールを確認してください。	Conecta un agente de programación y comprueba tus herramientas CAD.
+gpui.onboard.phone.optional	Optional. Scan a code from the phone app.	任意です。スマートフォンのアプリでコードをスキャンします。	Opcional. Escanea un código desde la aplicación móvil.
+gpui.onboard.setup.summary	Three short steps: sign in or stay local, agents and design tools, and your first project.	サインインまたはローカル利用、エージェントと設計ツールの設定、最初のプロジェクトの作成の 3 ステップです。	Tres pasos: inicia sesión o trabaja en local, configura agentes y herramientas de diseño y crea tu primer proyecto.
+gpui.onboard.assistant.open	Name your assistant and open your workspace.	アシスタントに名前を付けてワークスペースを開きます。	Dale un nombre a tu asistente y abre tu espacio de trabajo.
+gpui.onboard.data.location	{path}. Threads, settings, and keys live here.	{path}。スレッド、設定、キーをここに保存します。	{path}. Aquí se guardan los hilos, los ajustes y las claves.
+gpui.onboard.agent.newer.connected	Version {version} (newer than tested {tested}). Connected.	バージョン {version}（テスト済みの {tested} より新しい）。接続済み。	Versión {version} (posterior a la probada, {tested}). Conectado.
+gpui.onboard.agent.newer.disconnected	Version {version} (newer than tested {tested}). Not connected.	バージョン {version}（テスト済みの {tested} より新しい）。未接続。	Versión {version} (posterior a la probada, {tested}). Sin conexión.
+gpui.onboard.kicad.embedded	Backplane KiCad adds editing by agents and opens inside Backplane.	Backplane KiCad はエージェントによる編集に対応し、Backplane 内で開けます。	Backplane KiCad permite a los agentes editar y se abre dentro de Backplane.
+gpui.onboard.kicad.editing	Backplane KiCad adds editing by agents.	Backplane KiCad はエージェントによる編集に対応しています。	Backplane KiCad permite a los agentes editar.
 """#
 
     /// thread.count = {n, plural, one {# thread} other {# threads}}
@@ -11131,4 +11151,13 @@ web.media.copy.unsupported	This browser cannot copy this file type.	このブラ
 
     /// settings.row.last.seen = Last seen {day}
     static func settings_row_last_seen(day: String) -> String { f("settings.row.last.seen", ["day": day]) }
+
+    /// gpui.onboard.data.location = {path}. Threads, settings, and keys live here.
+    static func gpui_onboard_data_location(path: String) -> String { f("gpui.onboard.data.location", ["path": path]) }
+
+    /// gpui.onboard.agent.newer.connected = Version {version} (newer than tested {tested}). Connected.
+    static func gpui_onboard_agent_newer_connected(version: String, tested: String) -> String { f("gpui.onboard.agent.newer.connected", ["version": version, "tested": tested]) }
+
+    /// gpui.onboard.agent.newer.disconnected = Version {version} (newer than tested {tested}). Not connected.
+    static func gpui_onboard_agent_newer_disconnected(version: String, tested: String) -> String { f("gpui.onboard.agent.newer.disconnected", ["version": version, "tested": tested]) }
 }

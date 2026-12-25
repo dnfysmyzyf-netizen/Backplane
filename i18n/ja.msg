@@ -7262,3 +7262,25 @@ settings.row.local.handler = ローカルハンドラーには、このコンピ
 settings.row.managed.app = デスクトップまたはスマートフォンのアプリで管理します。
 settings.row.fleet.scope = このコンピューターとペアリング済みマシンのBackplaneとエージェントCLI。
 web.media.copy.unsupported = このブラウザではこの種類のファイルをコピーできません。
+
+# Simplified Chinese language option and GPUI setup rows sent by the hub
+settings.lang.zh = 简体中文
+gpui.onboard.project.folder = プロジェクトフォルダー
+gpui.onboard.task.first = 最初のタスク
+gpui.onboard.project.pick = 既存のフォルダーを選ぶか、新しく作成します。
+gpui.onboard.task.first.note = 任意です。今すぐスレッドを始めるか、空欄のままにして後で入力できます。
+gpui.onboard.task.first.hint = 作りたい基板、回路図、部品を説明してください
+gpui.onboard.task.need.agent = 「エージェントとツール」でコーディングエージェントを接続すると、最初のターンを開始できます。
+gpui.onboard.task.connect = エージェントを接続
+gpui.onboard.usage.summary = 匿名の利用回数のみです。会話、コード、キーは送信されません。「設定 → プライバシー」で変更できます。
+gpui.onboard.start.body = プロジェクトフォルダーを開いてワークスペースを起動します。
+gpui.onboard.setup.ready = コーディングエージェントと設計ツールの準備ができました。
+gpui.onboard.setup.connect = コーディングエージェントを接続し、CAD ツールを確認してください。
+gpui.onboard.phone.optional = 任意です。スマートフォンのアプリでコードをスキャンします。
+gpui.onboard.setup.summary = サインインまたはローカル利用、エージェントと設計ツールの設定、最初のプロジェクトの作成の 3 ステップです。
+gpui.onboard.assistant.open = アシスタントに名前を付けてワークスペースを開きます。
+gpui.onboard.data.location = {path}。スレッド、設定、キーをここに保存します。
+gpui.onboard.agent.newer.connected = バージョン {version}（テスト済みの {tested} より新しい）。接続済み。
+gpui.onboard.agent.newer.disconnected = バージョン {version}（テスト済みの {tested} より新しい）。未接続。
+gpui.onboard.kicad.embedded = Backplane KiCad はエージェントによる編集に対応し、Backplane 内で開けます。
+gpui.onboard.kicad.editing = Backplane KiCad はエージェントによる編集に対応しています。

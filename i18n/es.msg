@@ -7239,3 +7239,25 @@ settings.row.local.handler = Un controlador local necesita la misma ruta en este
 settings.row.managed.app = Se gestiona en la app de escritorio o del teléfono.
 settings.row.fleet.scope = Backplane y las CLI de agentes, en este equipo y en los emparejados.
 web.media.copy.unsupported = Este navegador no puede copiar este tipo de archivo.
+
+# Simplified Chinese language option and GPUI setup rows sent by the hub
+settings.lang.zh = 简体中文
+gpui.onboard.project.folder = Carpeta del proyecto
+gpui.onboard.task.first = Primera tarea
+gpui.onboard.project.pick = Elige una carpeta existente o crea una nueva.
+gpui.onboard.task.first.note = Opcional. Inicia un hilo ahora o deja el campo vacío para escribir más tarde.
+gpui.onboard.task.first.hint = Describe una placa, un esquema o una pieza que quieras crear
+gpui.onboard.task.need.agent = Conecta un agente de programación en Agentes y herramientas para iniciar el primer turno.
+gpui.onboard.task.connect = Conectar agente
+gpui.onboard.usage.summary = Solo estadísticas de uso anónimas. Nunca se envían conversaciones, código ni claves. Puedes cambiarlo en Ajustes → Privacidad.
+gpui.onboard.start.body = Abre la carpeta de un proyecto e inicia tu espacio de trabajo.
+gpui.onboard.setup.ready = Tu agente de programación y tus herramientas de diseño están listos.
+gpui.onboard.setup.connect = Conecta un agente de programación y comprueba tus herramientas CAD.
+gpui.onboard.phone.optional = Opcional. Escanea un código desde la aplicación móvil.
+gpui.onboard.setup.summary = Tres pasos: inicia sesión o trabaja en local, configura agentes y herramientas de diseño y crea tu primer proyecto.
+gpui.onboard.assistant.open = Dale un nombre a tu asistente y abre tu espacio de trabajo.
+gpui.onboard.data.location = {path}. Aquí se guardan los hilos, los ajustes y las claves.
+gpui.onboard.agent.newer.connected = Versión {version} (posterior a la probada, {tested}). Conectado.
+gpui.onboard.agent.newer.disconnected = Versión {version} (posterior a la probada, {tested}). Sin conexión.
+gpui.onboard.kicad.embedded = Backplane KiCad permite a los agentes editar y se abre dentro de Backplane.
+gpui.onboard.kicad.editing = Backplane KiCad permite a los agentes editar.

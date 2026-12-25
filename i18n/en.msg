@@ -7239,3 +7239,25 @@ settings.row.local.handler = A local handler needs the same path on this compute
 settings.row.managed.app = Managed in the desktop or phone app.
 settings.row.fleet.scope = Backplane and agent CLIs, on this computer and paired machines.
 web.media.copy.unsupported = This browser cannot copy this file type.
+
+# Simplified Chinese language option and GPUI setup rows sent by the hub
+settings.lang.zh = 简体中文
+gpui.onboard.project.folder = Project folder
+gpui.onboard.task.first = First task
+gpui.onboard.project.pick = Pick an existing folder or create a new one.
+gpui.onboard.task.first.note = Optional. Start a thread right away or leave empty to write later.
+gpui.onboard.task.first.hint = Describe a board, schematic, or part to build
+gpui.onboard.task.need.agent = Connect a coding agent in Agents and tools to run your first turn.
+gpui.onboard.task.connect = Connect agent
+gpui.onboard.usage.summary = Anonymous usage counts only. Never conversations, code, or keys. Change in Settings → Privacy.
+gpui.onboard.start.body = Open a project folder and launch your workspace.
+gpui.onboard.setup.ready = Your coding agent and design tools are ready.
+gpui.onboard.setup.connect = Connect one coding agent and check your CAD tools.
+gpui.onboard.phone.optional = Optional. Scan a code from the phone app.
+gpui.onboard.setup.summary = Three short steps: sign in or stay local, agents and design tools, and your first project.
+gpui.onboard.assistant.open = Name your assistant and open your workspace.
+gpui.onboard.data.location = {path}. Threads, settings, and keys live here.
+gpui.onboard.agent.newer.connected = Version {version} (newer than tested {tested}). Connected.
+gpui.onboard.agent.newer.disconnected = Version {version} (newer than tested {tested}). Not connected.
+gpui.onboard.kicad.embedded = Backplane KiCad adds editing by agents and opens inside Backplane.
+gpui.onboard.kicad.editing = Backplane KiCad adds editing by agents.

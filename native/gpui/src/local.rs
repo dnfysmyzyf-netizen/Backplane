@@ -28,7 +28,7 @@ pub const KEYS: [&str; 8] = ["enter", "ctrl-enter", "escape", "ctrl-b", "ctrl-k"
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Local {
-    /// The interface language: "auto" (the system's), "en", "ja" or "es" (`i18n::CHOICES`).
+    /// The interface language: "auto" (the system's), "en", "ja", "es" or "zh-Hans" (`i18n::CHOICES`).
     pub lang: String,
     /// Per-machine, per-project overrides. Hiding a model never touches the design.
     pub mech_shelf: BTreeMap<String, BTreeMap<String,bool>>,

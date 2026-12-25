@@ -23,6 +23,7 @@ fn friendly_tool_title(title: String) -> String {
 fn recent_tasks_label(count: usize, open: bool) -> String {
     let caret = if open { "▾" } else { "▸" };
     match i18n::tag() {
+        "zh-Hans" => format!("最近的任务（{count}）{caret}"), // i18n-ok: inline zh-Hans toggle
         "ja" => format!("最近のタスク {count} 件 {caret}"), // i18n-ok: inline ja toggle
         "es" => {
             if count == 1 {
@@ -105,7 +106,7 @@ pub fn format_datetime_ms(ms: i64) -> String {
     let min = (rem % 3_600) / 60;
     let (_, m, d) = civil_from_days(days);
     match i18n::active_lang() {
-        i18n::Lang::Ja => format!("{m}月{d}日 {h:02}:{min:02}"), // i18n-ok: ja date format
+        i18n::Lang::Ja | i18n::Lang::ZhHans => format!("{m}月{d}日 {h:02}:{min:02}"), // i18n-ok: ja / zh-Hans date format
         i18n::Lang::Es => format!("{d}/{m} {h:02}:{min:02}"), // i18n-ok: es date format
         i18n::Lang::En => {
             let mon = MONTHS_EN.get((m.saturating_sub(1)) as usize).copied().unwrap_or("Jan"); // i18n-ok: English month fallback
@@ -214,6 +215,7 @@ pub fn task_row_model(v: &Value) -> Option<TaskRowModel> {
             .filter(|s| !s.trim().is_empty());
         if let (Some(mach), Some(project)) = (machine_name.as_deref(), proj) {
             match i18n::active_lang() {
+                i18n::Lang::ZhHans => format!("将在 {mach} 上使用工程 {project} 运行。"), // i18n-ok: inline zh-Hans pre-dispatch statement
                 i18n::Lang::Ja => format!("{mach} で {project} を使って実行されます。"), // i18n-ok: inline ja pre-dispatch statement
                 i18n::Lang::Es => format!("Se ejecutará en {mach} usando {project}."), // i18n-ok: inline es pre-dispatch statement
                 i18n::Lang::En => format!("Will run on {mach} using {project}."), // i18n-ok: inline en pre-dispatch statement

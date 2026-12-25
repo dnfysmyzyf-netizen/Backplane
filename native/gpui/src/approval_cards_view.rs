@@ -216,15 +216,20 @@ pub fn grant_row_model(v: &Value) -> Option<GrantRowModel> {
     let scope_title = if scope == "this_project" {
         let proj = project_name.as_deref().unwrap_or("this project"); // i18n-ok: fallback for inline en/es/ja scope
         match i18n::active_lang() {
+            i18n::Lang::ZhHans => format!("允许{}中的所有 {tool} 调用", project_name.as_deref().unwrap_or("此工程")), // i18n-ok: inline zh-Hans grant scope
             i18n::Lang::Ja => format!("{proj} の {tool} をすべて許可"), // i18n-ok: inline ja grant scope
             i18n::Lang::Es => format!("Todo {tool} en {proj}"), // i18n-ok: inline es grant scope
             i18n::Lang::En => format!("All {tool} in {proj}"), // i18n-ok: inline en grant scope
         }
     } else {
         match (thread_title.as_deref(), project_name.as_deref(), i18n::active_lang()) {
+            (Some(th), Some(proj), i18n::Lang::ZhHans) => format!("允许工程「{proj}」对话「{th}」中的所有 {tool} 调用"), // i18n-ok: inline zh-Hans grant scope
             (Some(th), Some(proj), i18n::Lang::Ja) => format!("スレッド「{th}」({proj}) の {tool} をすべて許可"), // i18n-ok: inline ja grant scope
+            (Some(th), None, i18n::Lang::ZhHans) => format!("允许对话「{th}」中的所有 {tool} 调用"), // i18n-ok: inline zh-Hans grant scope
             (Some(th), None, i18n::Lang::Ja) => format!("スレッド「{th}」の {tool} をすべて許可"), // i18n-ok: inline ja grant scope
+            (None, Some(proj), i18n::Lang::ZhHans) => format!("允许工程「{proj}」当前对话中的所有 {tool} 调用"), // i18n-ok: inline zh-Hans grant scope
             (None, Some(proj), i18n::Lang::Ja) => format!("このスレッド ({proj}) の {tool} をすべて許可"), // i18n-ok: inline ja grant scope
+            (None, None, i18n::Lang::ZhHans) => format!("允许当前对话中的所有 {tool} 调用"), // i18n-ok: inline zh-Hans grant scope
             (None, None, i18n::Lang::Ja) => format!("このスレッドの {tool} をすべて許可"), // i18n-ok: inline ja grant scope
             (Some(th), Some(proj), i18n::Lang::Es) => format!("Todo {tool} en el hilo {th} ({proj})"), // i18n-ok: inline es grant scope
             (Some(th), None, i18n::Lang::Es) => format!("Todo {tool} en el hilo {th}"), // i18n-ok: inline es grant scope
@@ -242,6 +247,7 @@ pub fn grant_row_model(v: &Value) -> Option<GrantRowModel> {
         .unwrap_or_default();
     let until_revoked = v["until_revoked"].as_bool().unwrap_or(false);
     let (granted_lbl, until_lbl, exp_lbl, expired_lbl, rev_lbl) = match i18n::active_lang() {
+        i18n::Lang::ZhHans => ("已授权", "直至撤销", "到期时间", "已过期", "撤销时间"), // i18n-ok: inline zh-Hans grant meta
         i18n::Lang::Ja => ("許可", "取り消すまで有効", "期限", "期限切れ", "取消日時"), // i18n-ok: inline ja grant meta
         i18n::Lang::Es => ("Concedido", "Hasta revocar", "Caduca", "Caducó", "Revocado"), // i18n-ok: inline es grant meta
         i18n::Lang::En => ("Granted", "Until revoked", "Expires", "Expired", "Revoked"), // i18n-ok: inline en grant meta
@@ -395,7 +401,7 @@ pub fn format_short_date_ms(ms: i64, lang: &str) -> String {
     let d = (doy - (153 * mp + 2) / 5 + 1) as usize;
     let m = (if mp < 10 { mp + 3 } else { mp - 9 }) as usize;
     match lang {
-        "ja" => format!("{m}月{d}日"),
+        "ja" | "zh-Hans" => format!("{m}月{d}日"),
         "es" => {
             const ES: [&str; 12] = [
                 "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic",
@@ -432,6 +438,7 @@ pub fn tool_name_from_head(head: &str) -> String {
 pub fn session_button_label(tool: &str) -> String {
     match i18n::tag() {
         "es" => format!("Permitir todo {tool} en esta sesión"), // i18n-ok: inline es approval label
+        "zh-Hans" => format!("本次会话允许所有 {tool} 调用"), // i18n-ok: inline zh-Hans approval label
         "ja" => format!("セッション中は {tool} をすべて許可"), // i18n-ok: inline ja approval label
         _ => format!("Allow all {tool} for session"), // i18n-ok: inline en approval label
     }
@@ -441,6 +448,7 @@ pub fn longer_button_label(open: bool) -> String {
     let caret = if open { "▴" } else { "▾" };
     match i18n::tag() {
         "es" => format!("Permitir más tiempo {caret}"), // i18n-ok: inline es approval label
+        "zh-Hans" => format!("延长授权 {caret}"), // i18n-ok: inline zh-Hans approval label
         "ja" => format!("期間指定で許可 {caret}"), // i18n-ok: inline ja approval label
         _ => format!("Allow longer {caret}"), // i18n-ok: inline en approval label
     }
@@ -449,12 +457,15 @@ pub fn longer_button_label(open: bool) -> String {
 fn duration_phrase(hours: u64, lang: &str) -> String {
     match (hours, lang) {
         (24, "es") => "24 horas".to_string(), // i18n-ok: inline es duration
+        (24, "zh-Hans") => "24 小时".to_string(), // i18n-ok: inline zh-Hans duration
         (24, "ja") => "24時間".to_string(), // i18n-ok: inline ja duration
         (24, _) => "24 hours".to_string(), // i18n-ok: inline en duration
         (h, "es") if h % 24 == 0 => format!("{} días", h / 24), // i18n-ok: inline es duration
+        (h, "zh-Hans") if h % 24 == 0 => format!("{} 天", h / 24), // i18n-ok: inline zh-Hans duration
         (h, "ja") if h % 24 == 0 => format!("{}日間", h / 24), // i18n-ok: inline ja duration
         (h, _) if h % 24 == 0 => format!("{} days", h / 24), // i18n-ok: inline en duration
         (h, "es") => format!("{h} horas"), // i18n-ok: inline es duration
+        (h, "zh-Hans") => format!("{h} 小时"), // i18n-ok: inline zh-Hans duration
         (h, "ja") => format!("{h}時間"), // i18n-ok: inline ja duration
         (h, _) => format!("{h} hours"), // i18n-ok: inline en duration
     }
@@ -466,6 +477,7 @@ pub fn longer_preset_label(tool: &str, hours: u64, until_ms: i64) -> String {
     let date = format_short_date_ms(until_ms, lang);
     match lang {
         "es" => format!("Permitir todo {tool} en este hilo durante {dur} (hasta {date})"), // i18n-ok: inline es preset
+        "zh-Hans" => format!("在此对话中允许所有 {tool} 调用，有效期 {dur}（截至 {date}）"), // i18n-ok: inline zh-Hans preset
         "ja" => format!("このスレッドで {tool} を {dur} 許可（{date}まで）"), // i18n-ok: inline ja preset
         _ => format!("Allow all {tool} in this thread for {dur} (until {date})"), // i18n-ok: inline en preset
     }
@@ -474,6 +486,7 @@ pub fn longer_preset_label(tool: &str, hours: u64, until_ms: i64) -> String {
 pub fn longer_project_label(tool: &str, project: &str) -> String {
     match i18n::tag() {
         "es" => format!("Permitir todo {tool} en {project} hasta que lo revoque"), // i18n-ok: inline es project preset
+        "zh-Hans" => format!("允许工程「{project}」中的所有 {tool} 调用，直至撤销"), // i18n-ok: inline zh-Hans project preset
         "ja" => format!("{project} で取り消すまで {tool} をすべて許可"), // i18n-ok: inline ja project preset
         _ => format!("Allow all {tool} in {project} until I revoke"), // i18n-ok: inline en project preset
     }
@@ -491,6 +504,7 @@ pub fn resolved_grant_notice(
         let proj = project.unwrap_or("this project"); // i18n-ok: fallback for inline grant notice
         return match lang {
             "es" => format!("Permitido todo {tool} en {proj} hasta que lo revoques"), // i18n-ok: inline es notice
+            "zh-Hans" => format!("已允许{}中的所有 {tool} 调用，直至撤销", project.unwrap_or("此工程")), // i18n-ok: inline zh-Hans notice
             "ja" => format!("{proj} で取り消すまで {tool} をすべて許可しました"), // i18n-ok: inline ja notice
             _ => format!("Allowed all {tool} in {proj} until you revoke"), // i18n-ok: inline en notice
         };
@@ -501,6 +515,7 @@ pub fn resolved_grant_notice(
         .unwrap_or_default();
     match lang {
         "es" => format!("Permitido todo {tool} en este hilo durante {dur} (hasta {date})"), // i18n-ok: inline es notice
+        "zh-Hans" => format!("已允许此对话中的所有 {tool} 调用，有效期 {dur}（截至 {date}）"), // i18n-ok: inline zh-Hans notice
         "ja" => format!("このスレッドで {tool} を {dur} 許可しました（{date}まで）"), // i18n-ok: inline ja notice
         _ => format!("Allowed all {tool} in this thread for {dur} (until {date})"), // i18n-ok: inline en notice
     }
@@ -509,6 +524,7 @@ pub fn resolved_grant_notice(
 pub fn change_link_label() -> &'static str {
     match i18n::tag() {
         "es" => "Cambiar", // i18n-ok: inline es link label
+        "zh-Hans" => "更改", // i18n-ok: inline zh-Hans link label
         "ja" => "変更", // i18n-ok: inline ja link label
         _ => "Change", // i18n-ok: inline en link label
     }
@@ -524,6 +540,7 @@ pub fn render_permissions_page(cx: &mut Context<Backplane>, light: bool) -> Vec<
         let empty = keyed_line("permissions.grants.empty", None, true).unwrap_or_else(|| {
             match i18n::tag() {
                 "es" => "No hay permisos activos.", // i18n-ok: fallback for catalog key
+                "zh-Hans" => "暂无生效中的授权。", // i18n-ok: fallback for catalog key
                 "ja" => "有効な許可はありません。", // i18n-ok: fallback for catalog key
                 _ => "No active permission grants.", // i18n-ok: fallback for catalog key
             }
@@ -582,6 +599,7 @@ pub fn render_permissions_page(cx: &mut Context<Backplane>, light: bool) -> Vec<
                 keyed_line("permissions.grants.revoke.confirm", None, true).unwrap_or_else(|| {
                     match i18n::tag() {
                         "es" => "Revocar: pulsa otra vez", // i18n-ok: fallback for catalog key
+                        "zh-Hans" => "再次点击撤销授权", // i18n-ok: fallback for catalog key
                         "ja" => "もう一度押して取り消す", // i18n-ok: fallback for catalog key
                         _ => "Revoke: press again", // i18n-ok: fallback for catalog key
                     }
@@ -591,6 +609,7 @@ pub fn render_permissions_page(cx: &mut Context<Backplane>, light: bool) -> Vec<
                 keyed_line("permissions.grants.revoke", None, true).unwrap_or_else(|| {
                     match i18n::tag() {
                         "es" => "Revocar", // i18n-ok: fallback for catalog key
+                        "zh-Hans" => "撤销授权", // i18n-ok: fallback for catalog key
                         "ja" => "取り消す", // i18n-ok: fallback for catalog key
                         _ => "Revoke", // i18n-ok: fallback for catalog key
                     }
@@ -640,6 +659,15 @@ mod tests {
         grant_row_model, i18n,
     };
     use serde_json::json;
+
+    #[test]
+    fn simplified_chinese_separates_grant_scopes() {
+        i18n::with_lang("zh-Hans", || {
+            assert_eq!(super::session_button_label("Bash"), "本次会话允许所有 Bash 调用");
+            assert_eq!(super::longer_preset_label("Bash", 24, 0), "在此对话中允许所有 Bash 调用，有效期 24 小时（截至 1月1日）");
+            assert_eq!(super::longer_project_label("Bash", "psu"), "允许工程「psu」中的所有 Bash 调用，直至撤销");
+        });
+    }
 
     #[test]
     fn grant_row_drops_until_revoked_once_revoked() {
